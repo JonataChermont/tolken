@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Controle de Estoque</h1>
+
+    <!-- LOGIN -->
+    <div id="tela-login" class="card">
+      <form class="form" id="form-login">
+        <input type="email" id="email" placeholder="E-mail" required>
+        <input type="password" id="senha" placeholder="Senha" required>
+        <button type="submit" id="btn-login">Entrar</button>
+        <p id="erro-login" class="erro"></p>
+      </form>
+    </div>
+
+    <!-- ÁREA LOGADA -->
+    <div id="tela-logada" class="escondido">
+      <div class="usuario">
+        <span id="info-usuario"></span>
+        <button class="cinza" id="btn-sair" style="margin-left:10px;padding:4px 10px;font-size:12px;">Sair</button>
+      </div>
+
+      <!-- Cadastrar produto -->
+      <div class="card">
+        <h2>Cadastrar Produto</h2>
+        <form class="form" id="form-produto">
+          <div class="form-row">
+            <input type="text" id="nome" placeholder="Nome do produto" required maxlength="80">
+            <input type="text" id="codigo" placeholder="Código" maxlength="30">
+          </div>
+          <div class="form-row">
+            <input type="number" id="quantidade" placeholder="Quantidade inicial" min="0" value="0" required>
+            <input type="number" id="preco" placeholder="Preço (R$)" min="0" step="0.01">
+            <input type="text" id="categoria" placeholder="Categoria" maxlength="40">
+          </div>
+          <button type="submit" id="btn-salvar-produto">Salvar Produto</button>
+        </form>
+      </div>
+
+      <!-- Lista de produtos -->
+      <div class="card">
+        <h2>Produtos em Estoque</h2>
+        <div id="lista-produtos">
+          <p class="vazio">Carregando...</p>
+        </div>
+      </div>
+
+      <!-- Histórico -->
+      <div class="card">
+        <h2>Últimas Movimentações</h2>
+        <div id="lista-movimentacoes">
+          <p class="vazio">Nenhuma movimentação ainda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Entrada/Saída -->
+  <div id="modal" class="escondido" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:100;">
+    <div class="card" style="width:90%;max-width:400px;">
+      <h2 id="modal-titulo">Movimentação</h2>
+      <form class="form" id="form-mov">
+        <input type="hidden" id="mov-produto-id">
+        <input type="hidden" id="mov-tipo">
+        <p id="mov-produto-nome" style="margin-bottom:8px;color:#93c5fd;"></p>
+        <input type="number" id="mov-quantidade" placeholder="Quantidade" min="1" required>
+        <input type="text" id="mov-obs" placeholder="Observação (opcional)" maxlength="100">
+        <div style="display:flex;gap:8px;">
+          <button type="submit" id="btn-confirmar-mov">Confirmar</button>
+          <button type="button" class="cinza" id="btn-cancelar-mov">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
